@@ -3,71 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sedekah Sampah Eco Masjid</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Sedekah Sampah - Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #196136; /* Warna Hijau Gelap */
-            --secondary: #8bc34a; /* Warna Hijau Terang */
-            --bg-color: #f7f5ee; /* Warna Krem/Beige */
-            --text-dark: #2d3748;
-            --text-light: #ffffff;
+            --primary: #059669; 
+            --primary-hover: #047857;
+            --bg-color: #f0fdf4;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
         }
-
+        
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+            margin: 0;
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow-x: hidden;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(152,100%,74%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(147,100%,77%,1) 0, transparent 50%);
+            padding: 20px;
+            color: var(--text-main);
         }
 
-        /* Pattern Background Islami yang transparan */
-        .bg-pattern {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 15-15 15L15 15 30 0zm0 30l15 15-15 15-15-15 15-15z' fill='%23196136' fill-rule='evenodd'/%3E%3C/svg%3E");
-            z-index: -2;
-        }
-
-        /* Siluet Masjid di bagian bawah */
-        .mosque-bg {
-            position: fixed;
-            bottom: 0;
-            left: 0;
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 40px 32px;
             width: 100%;
-            height: 35vh;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23cbd5e1' fill-opacity='0.4' d='M0,256L48,229.3C96,203,192,149,288,154.7C384,160,480,224,576,218.7C672,213,768,139,864,128C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%2394a3b8' fill-opacity='0.3' d='M0,128L60,149.3C120,171,240,213,360,208C480,203,600,149,720,144C840,139,960,181,1080,202.7C1200,224,1320,224,1380,224L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
-            background-size: cover;
-            background-position: bottom;
-            z-index: -1;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        header {
+            max-width: 420px;
             text-align: center;
-            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), #34d399);
+            border-radius: 24px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 12px 24px rgba(5, 150, 105, 0.25);
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover .icon-container {
+            transform: rotate(0deg);
+        }
+
+        .icon-container svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
         }
 
         h1 {
-            font-family: 'Montserrat', sans-serif;
+            margin: 0 0 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            margin: 0 0 32px;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .link-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 16px rgba(5, 150, 105, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-main);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(5, 150, 105, 0.1);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            margin-top: 32px;
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-container">
+            <svg viewBox="0 0 24 24">
+                <path d="M21,3C21,3 20.5,3 20,3C14.5,3 10,7.5 10,13C10,14.6 10.4,16.1 11.1,17.4L3.3,25.2L4.7,26.6L12.5,18.8C13.8,19.5 15.3,20 17,20C22.5,20 27,15.5 27,10C27,9.5 27,9 27,9C27,9 21,3 21,3M17,18C15,18 13.1,17.3 11.6,16.1C13.6,15.3 15.2,13.7 16.1,11.7C17.3,13.2 18,15.1 18,17C17.7,17.1 17.4,17.1 17,18Z" transform="translate(-2, -2) scale(0.9)"/>
+            </svg>
+        </div>
+        
+        <h1>Sedekah Sampah</h1>
+        <p>Pilih menu di bawah ini untuk mengakses layanan utama atau melihat panduan penggunaan.</p>
+
+        <div class="link-wrapper">
+            <a href="https://sedekah-sampah.uingusdur.ac.id/beranda" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                </svg>
+                Web Sedekah Sampah
+            </a>
+
+            <a href="https://drive.google.com/file/d/1neARz0i3px3iQlhRsioIQWjSbsFnS4Nu/view?usp=sharing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Video Tutorial
+            </a>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Sedekah Sampah Portal
+        </div>
+    </div>
+
+</body>
+</html>
             font-size: 3.8rem;
             font-weight: 800;
             color: var(--primary);
